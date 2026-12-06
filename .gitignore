@@ -1,0 +1,23 @@
+# Runtime work directories & raw/edited media (never commit large videos)
+work_finanzas/
+work_editar_ia/
+agent_work/
+analisis_ref/*.mp4
+analisis_ref/*.wav
+*.mkv
+*.mp4
+
+# Persistent runtime state & logs
+agent/state.db*
+logs/
+
+# Secrets & credentials (NEVER commit OAuth secrets or tokens)
+*client_secrets*.json
+*token*.json
+.env
+.secrets/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/

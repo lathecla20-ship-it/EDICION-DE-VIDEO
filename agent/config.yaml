@@ -1,0 +1,136 @@
+# Configuración Maestra — Agente Autónomo de Producción de Streams
+timezone: "America/Argentina/Buenos_Aires"
+
+schedule:
+  window_start_hour: 17
+  window_end_hour: 24   # 00:00 ART (los trabajos ya iniciados NO se interrumpen al pasar las 00:00)
+  sweeps_per_hour: 3    # 3 barridos generales por hora + watchdog en tiempo real
+  # 0=Lunes ... 6=Domingo
+  channels_by_weekday:
+    0: "finanzas"       # Lunes: Finanzas y Emprendimiento
+    1: "ia"             # Martes: Inteligencia Artificial
+    2: "finanzas"       # Miércoles: Finanzas y Emprendimiento
+    3: "ia"             # Jueves: Inteligencia Artificial
+    4: "finanzas"       # Viernes: Finanzas y Emprendimiento
+    5: "ia"             # Sábado: Inteligencia Artificial
+    6: null             # Domingo: sin programación habitual
+
+channels:
+  finanzas:
+    display_name: "Finanzas y Emprendimiento"
+    youtube_category_id: "27"   # Education
+    language: "es"
+    keywords:
+      - finanzas
+      - economía
+      - cripto
+      - criptomonedas
+      - bitcoin
+      - biscoen
+      - inversión
+      - inversiones
+      - invertir
+      - trading
+      - negocio
+      - emprendimiento
+      - ingresos
+      - marketing
+      - monetización
+      - acciones
+      - bolsa
+      - bybit
+      - binance
+      - crowdlending
+      - inflación
+      - apalancamiento
+      - blockchain
+      - ballena
+  ia:
+    display_name: "Inteligencia Artificial"
+    youtube_category_id: "28"   # Science & Technology
+    language: "es"
+    keywords:
+      - inteligencia artificial
+      - modelo
+      - modelos
+      - claude
+      - clau
+      - clav
+      - gemini
+      - cemina
+      - chatgpt
+      - deepseek
+      - deepcit
+      - tipsick
+      - agente
+      - agentes
+      - automatización
+      - prompt
+      - antigravity
+      - antigrabity
+      - opencode
+      - opencot
+      - tutorial
+      - aplicación
+      - desarrollo
+      - productividad
+      - código
+      - api
+      - llm
+      - créditos
+      - edición
+      - editar
+      - minimax
+
+watcher:
+  watch_dir_windows: "D:\\YOUTUBE\\GRABACION"
+  video_extensions: [".mkv", ".mp4", ".mov", ".ts"]
+  ignore_suffixes: [".part", ".tmp", ".crdownload", ".partial", ".obs"]
+  ignore_prefixes: ["~$", "."]
+  stability_checks: 3
+  stability_interval_sec: 10
+  min_duration_sec: 60
+
+drive:
+  verify_via_gdrive_cli: true
+  root_edited_folder_id: "1tFgNY9krs1YXqG0tRZugmOGeqsgvGnnq"
+  raw_folder_id: "1P4NVxTQjKpDerRW5ttVm2Is3bPrGVxbD"
+
+transcription:
+  model_size: "small"   # 'small' recomendado en PC local para español rioplatense; 'tiny' para pruebas rápidas
+  compute_type: "int8"
+  language: "es"
+  beam_size: 2
+
+editing_natural:
+  speed: 1.12                 # Rango recomendado 1.10x - 1.15x
+  speed_min: 1.08
+  speed_max: 1.15
+  silence_noise_db: -34
+  min_silence_sec: 1.10       # Elimina pausas largas sin cortar respiraciones naturales
+  speech_pad_sec: 0.18
+  target_lufs: -14.0
+  true_peak_dbtp: -1.5
+  music_duck_threshold: 0.03
+  music_duck_ratio: 6.0
+  color_eq_contrast: 1.03     # Corrección visual leve y natural
+  color_eq_saturation: 1.04
+  burn_subtitles: false       # Regla F: sin subtítulos incrustados en v1
+  motion_graphics: "minimal"  # Regla E: sin gráficos invasivos ni animaciones constantes
+
+youtube:
+  # REGLA ABSOLUTA: SIEMPRE EN PRIVADO
+  privacy_status: "private"
+  oauth_scope: "https://www.googleapis.com/auth/youtube.upload"
+  notify_subscribers: false
+  upload_thumbnails: false
+  keyring_service: "matiascyt_stream_agent_youtube"
+  client_secrets_env: "YOUTUBE_CLIENT_SECRETS_FILE"
+
+notifications:
+  telegram_token_env: "TELEGRAM_BOT_TOKEN"
+  telegram_chat_id_env: "TELEGRAM_CHAT_ID"
+  log_file: "logs/agent.log"
+
+database:
+  path: "agent/state.db"
