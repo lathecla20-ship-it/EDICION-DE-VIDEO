@@ -272,7 +272,9 @@ def main():
         detect_only=args.detect_only,
     )
     if args.confirm_channel:
+        from agent.owner_auth import OwnerAuthGate
         rec_id, ch = int(args.confirm_channel[0]), args.confirm_channel[1]
+        OwnerAuthGate().require_interactive_2fa(f"Confirmar canal '{ch}' para grabación #{rec_id}")
         orch.db.update_recording(rec_id, detected_channel=ch, channel_confirmed=1, state="SEGMENTANDO")
         print(f"Canal confirmado: grabación #{rec_id} -> '{ch}'. Lista para continuar.")
         return

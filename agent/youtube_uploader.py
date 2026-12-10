@@ -163,9 +163,12 @@ class YouTubePrivateUploader:
 
 if __name__ == "__main__":
     import yaml
+    from agent.owner_auth import OwnerAuthGate
+
     cfg = yaml.safe_load(Path("agent/config.yaml").read_text(encoding="utf-8"))
     up = YouTubePrivateUploader(cfg)
     if len(sys.argv) >= 3 and sys.argv[1] == "authorize":
+        OwnerAuthGate().require_interactive_2fa(f"Autorizar canal YouTube '{sys.argv[2]}'")
         secrets_arg = sys.argv[3] if len(sys.argv) >= 4 else None
         up.authorize_channel_interactive(sys.argv[2], secrets_arg)
     elif len(sys.argv) >= 2 and sys.argv[1] == "status":
